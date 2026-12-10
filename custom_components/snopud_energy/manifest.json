@@ -5,9 +5,9 @@
   "codeowners": ["@frozenfoxx"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/frozenfoxx/hass-snopud-energy",
+  "documentation": "https://github.com/git-jareddsharp/hass-snopud-energy",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/frozenfoxx/hass-snopud-energy/issues",
+  "issue_tracker": "https://github.com/git-jareddsharp/hass-snopud-energy/issues",
   "requirements": [],
   "version": "0.3.0"
 }

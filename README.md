@@ -39,7 +39,7 @@ This integration scrapes your usage data from the [MySnoPUD](https://my.snopud.c
 
 1. Open HACS in your Home Assistant instance
 2. Click the three dots in the top right corner and select **Custom repositories**
-3. Add `https://github.com/frozenfoxx/hass-snopud-energy` with category **Integration**
+3. Add `https://github.com/git-jareddsharp/hass-snopud-energy` with category **Integration**
 4. Click **Install**
 5. Restart Home Assistant
 
