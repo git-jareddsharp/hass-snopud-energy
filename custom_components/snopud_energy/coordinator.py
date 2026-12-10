@@ -23,6 +23,7 @@ from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
 )
+from homeassistant.util.unit_conversion import EnergyConverter
 
 from .const import (
     DEFAULT_SCAN_INTERVAL_HOURS,
@@ -162,6 +163,7 @@ class SnoPUDCoordinator(DataUpdateCoordinator[SnoPUDAccountData]):
                 name="Snohomish County PUD Energy Consumption",
                 source=DOMAIN,
                 statistic_id=STAT_ID_ENERGY,
+                unit_class=EnergyConverter.UNIT_CLASS,
                 unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
             ),
             energy_stats,
@@ -175,6 +177,8 @@ class SnoPUDCoordinator(DataUpdateCoordinator[SnoPUDAccountData]):
                 name="Snohomish County PUD Energy Cost",
                 source=DOMAIN,
                 statistic_id=STAT_ID_COST,
+                # Currency has no unit converter in HA, so no unit class.
+                unit_class=None,
                 unit_of_measurement=self.hass.config.currency,
             ),
             cost_stats,

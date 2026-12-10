@@ -12,6 +12,7 @@ The stubs reflect the contracts we actually depend on:
     ``homeassistant.components.recorder.statistics``
   * ``UnitOfEnergy.KILO_WATT_HOUR`` from ``homeassistant.const``
   * ``dt_util.start_of_local_day`` from ``homeassistant.util.dt``
+  * ``EnergyConverter.UNIT_CLASS`` from ``homeassistant.util.unit_conversion``
   * ``DataUpdateCoordinator`` / ``UpdateFailed`` (no-op subclass base)
 """
 
@@ -44,6 +45,7 @@ ha_helpers = types.ModuleType("homeassistant.helpers")
 ha_helpers_update = types.ModuleType("homeassistant.helpers.update_coordinator")
 ha_util = types.ModuleType("homeassistant.util")
 ha_util_dt = types.ModuleType("homeassistant.util.dt")
+ha_util_unit_conversion = types.ModuleType("homeassistant.util.unit_conversion")
 ha_config_entries = types.ModuleType("homeassistant.config_entries")
 
 
@@ -76,6 +78,8 @@ class StatisticMetaData:
     name: str
     source: str
     statistic_id: str
+    # Required since HA 2025.11; HA raises "must specify unit_class" if absent.
+    unit_class: str | None
     unit_of_measurement: str | None
 
 
@@ -220,6 +224,15 @@ ha_util_dt.start_of_local_day = start_of_local_day
 ha_util_dt.utc_from_timestamp = utc_from_timestamp
 
 
+class EnergyConverter:
+    """Stub mirroring homeassistant.util.unit_conversion.EnergyConverter."""
+
+    UNIT_CLASS = "energy"
+
+
+ha_util_unit_conversion.EnergyConverter = EnergyConverter
+
+
 # --- register everything --------------------------------------------------
 
 for name, mod in {
@@ -235,6 +248,7 @@ for name, mod in {
     "homeassistant.helpers.update_coordinator": ha_helpers_update,
     "homeassistant.util": ha_util,
     "homeassistant.util.dt": ha_util_dt,
+    "homeassistant.util.unit_conversion": ha_util_unit_conversion,
 }.items():
     sys.modules[name] = mod
 
