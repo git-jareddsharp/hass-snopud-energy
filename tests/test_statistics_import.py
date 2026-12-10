@@ -257,3 +257,15 @@ def test_dst_spring_forward_hour_gap_does_not_break_sequencing():
     starts = [p.start for p in energy_pts]
     assert starts == sorted(starts)
     assert starts[1].timestamp() - starts[0].timestamp() == 3600
+
+
+def test_metadata_sets_unit_class():
+    """HA rejects external statistics whose metadata omits unit_class."""
+    conftest.reset_capture()
+    coord = _make_coordinator()
+
+    _run(coord, _data(("05/01/2026", 10.0, 1.50)))
+
+    energy_meta, cost_meta = conftest.imported_metadata
+    assert energy_meta.unit_class == "energy"
+    assert cost_meta.unit_class is None
